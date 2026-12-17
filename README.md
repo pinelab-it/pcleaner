@@ -90,9 +90,10 @@ Marks: `●` selected, `◐` partly selected, `○` not selected, `⚠` protecte
 | | Installed dependencies (`node_modules`, `.venv`, `Pods`, `.dart_tool`, `.terraform`…) | ○ |
 | **Developer caches** | uv, npm, pnpm, yarn, bun, pip, Homebrew, Cargo, Go, Gradle, NuGet, Dart/Flutter, Scala/Kotlin-Native, PlatformIO, CocoaPods, Xcode DerivedData, simulator caches, editor caches and logs, toolchain download archives | ● |
 | | Maven repository, Xcode device support | ○ |
-| | **Older SDK & toolchain versions** next to a newer one: Android build-tools/NDK/platforms, Arduino cores and tools, ESP-IDF tools, .NET SDKs, Godot export templates, VS Code/Cursor extensions, Playwright browsers, old JetBrains and Android Studio settings. The newest version is always kept | ○ |
+| | **Older SDK & toolchain versions** next to a newer one: Android build-tools/NDK/platforms, Arduino cores and tools, ESP-IDF tools, .NET SDKs, Godot export templates, VS Code/Cursor extensions, Playwright browsers, old JetBrains and Android Studio settings, old Claude Code binaries. The newest version is always kept | ○ |
 | **AI models** | Hugging Face, Ollama, LM Studio, PyTorch/Whisper | ○ |
 | **System & app caches** | App caches and logs, browser caches, macOS app caches (Mole's rules) | ● |
+| | **Leftover browser app copies**: the code-sign clones Chrome, Edge, Brave… leave in `/var/folders/…/X/` (one whole browser per launch, often 100+ GB). The copy the running browser uses, and any made in the last hour, are kept | ● |
 | | Old system caches, logs and crash reports in `/Library` and `/private/var` (asks for your admin password) | ○ |
 | **Other** | Docker unused data, the Trash | ○ |
 
@@ -126,6 +127,7 @@ paths = ["~/.my-tool/cache/*"]
 
 [[versions]]                  # keep only the newest version
 path = "~/.my-sdk/versions"
+files = false                 # true when each version is a single file or symlink
 
 [[protect]]                   # never clean, whatever rule finds it
 path = "~/.my-tool/models"

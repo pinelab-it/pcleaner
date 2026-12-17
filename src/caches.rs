@@ -184,7 +184,7 @@ pub fn dev_and_ai() -> Vec<Category> {
 }
 
 pub fn other() -> Vec<Category> {
-    let mut cats = Vec::new();
+    let mut cats: Vec<Category> = crate::clones::category().into_iter().collect();
     if let Some(out) = run(&["docker", "system", "df", "--format", "{{.Reclaimable}}"], Duration::from_secs(8)) {
         let mut cat = Category::new(
             "other:docker",

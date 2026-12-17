@@ -117,6 +117,12 @@ pub fn plan(cats: &[&Category], sel: &Selection) -> Vec<Step> {
                     step.skipped.push(format!("{}: a dev server started in this project", tilde(&item.path)));
                     continue;
                 }
+            } else if crate::clones::is_user_clone(&item.path) {
+                // Outside the home folder: checked on its own, again now, in case the browser restarted.
+                if let Some(reason) = crate::clones::keep_reason(&item.path) {
+                    step.skipped.push(format!("{}: {reason}", item.path.display()));
+                    continue;
+                }
             } else if cat.admin {
                 if system::rule_for(&item.path).is_none() {
                     continue;
@@ -235,7 +241,12 @@ fn remove_target(target: &Target, keep: &[PathBuf], dry: bool) -> Result<(), Str
     if target.project || target.forced {
         still_safe(&target.path)?;
     }
-    if !target.forced && !target.project && !safe_cache_path(&target.path) {
+    if crate::clones::is_user_clone(&target.path) {
+        // Last look before deleting: the browser may have started and taken this copy.
+        if let Some(reason) = crate::clones::keep_reason(&target.path) {
+            return Err(reason);
+        }
+    } else if !target.forced && !target.project && !safe_cache_path(&target.path) {
         return Err("outside known cache locations".into());
     }
     if dry {
