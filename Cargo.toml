@@ -1,0 +1,25 @@
+[package]
+name = "pcleaner"
+version = "0.1.0"
+edition = "2021"
+description = "See and clean everything developer tools, AI models and apps leave behind on your Mac"
+license = "GPL-3.0-or-later"
+readme = "README.md"
+keywords = ["macos", "cleaner", "disk", "node_modules", "cache"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+ratatui = "0.30"
+rayon = "1.12"
+glob = "0.3"
+clap = { version = "4.6", features = ["derive"] }
+libc = "0.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+toml = "1.2.3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

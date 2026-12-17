@@ -1,0 +1,437 @@
+User essentials	~/Library/Logs/*	User app logs	
+User essentials	~/Library/Preferences/com.apple.recentitems.plist	Recent items preferences	
+App caches	~/Library/Saved\ Application\ State/*	Saved application states	
+App caches	~/Library/Caches/com.apple.photoanalysisd	Photo analysis cache	
+App caches	~/Library/Caches/com.apple.akd	Apple ID cache	
+App caches	~/Library/Caches/com.apple.WebKit.Networking/*	WebKit network cache	
+App caches	~/Library/DiagnosticReports/*	Diagnostic reports	
+App caches	~/Library/Caches/com.apple.QuickLook.thumbnailcache	QuickLook thumbnails	
+App caches	~/Library/Caches/Quick\ Look/*	QuickLook cache	
+App caches	~/Library/Caches/com.apple.iconservices*	Icon services cache	
+App caches	~/Library/IdentityCaches/*	Identity caches	
+App caches	~/Library/Suggestions/*	Siri suggestions cache	
+App caches	~/Library/Application\ Support/AddressBook/Sources/*/Photos.cache	Address Book photo cache	
+App caches	~/Library/Containers/com.apple.wallpaper.agent/Data/Library/Caches/*	Wallpaper agent cache	
+App caches	~/Library/Containers/com.apple.mediaanalysisd/Data/Library/Caches/*	Media analysis cache	
+App caches	~/Library/Containers/com.apple.mediaanalysisd/Data/tmp/*	Media analysis temp files	
+App caches	~/Library/Containers/com.apple.AppStore/Data/Library/Caches/*	App Store cache	
+App caches	~/Library/Containers/com.apple.configurator.xpc.InternetService/Data/tmp/*	Apple Configurator temp files	
+App caches	~/Library/Containers/com.apple.wallpaper.extension.aerials/Data/tmp/*	Wallpaper aerials temp files	
+App caches	~/Library/Containers/com.apple.geod/Data/tmp/*	Geod temp files	
+App caches	~/Library/Containers/com.apple.stocks/Data/Library/Caches/*	Stocks cache	
+App caches	~/Library/Caches/com.apple.helpd/*	macOS Help system cache	
+App caches	~/Library/Caches/GeoServices/*	Maps geo tile cache	
+App caches	~/Library/Containers/com.apple.AvatarUI.AvatarPickerMemojiPicker/Data/Library/Caches/*	Memoji picker cache	
+App caches	~/Library/Containers/com.apple.AMPArtworkAgent/Data/Library/Caches/*	Music album art cache	
+App caches	~/Library/Containers/com.apple.CoreDevice.CoreDeviceService/Data/Library/Caches/*	CoreDevice service cache	
+App caches	~/Library/Containers/com.apple.NeptuneOneExtension/Data/Library/Caches/*	Apple Intelligence extension cache	
+App caches	~/Library/Containers/com.apple.AppleMediaServicesUI.UtilityExtension/Data/tmp/*	Apple Media Services temp files	
+App caches	~/Library/Caches/com.apple.AppleMediaServices/*	Apple Media Services cache	
+App caches	~/Library/Caches/com.apple.duetexpertd/*	Duet Expert cache	
+App caches	~/Library/Caches/com.apple.parsecd/*	Parsecd cache	
+App caches	~/Library/Caches/com.apple.python/*	Apple Python cache	
+App caches	~/Library/Messages/StickerCache/*	Messages sticker cache	
+App caches	~/Library/Messages/Caches/Previews/Attachments/*	Messages preview attachment cache	
+App caches	~/Library/Messages/Caches/Previews/StickerCache/*	Messages preview sticker cache	
+Browsers	~/Library/Caches/com.apple.Safari/*	Safari cache	
+Browsers	~/Library/Caches/Google/Chrome/*	Chrome cache	
+Browsers	~/Library/Application\ Support/Google/GoogleUpdater/crx_cache/*	GoogleUpdater CRX cache	
+Browsers	~/Library/Application\ Support/Google/GoogleUpdater/*.old	GoogleUpdater old files	
+Browsers	~/Library/Caches/Chromium/*	Chromium cache	
+Browsers	~/.cache/puppeteer/*	Puppeteer browser cache	
+Browsers	~/Library/Caches/com.microsoft.edgemac/*	Edge cache	
+Browsers	~/Library/Caches/company.thebrowser.Browser/*	Arc cache	
+Browsers	~/Library/Application\ Support/Arc/*/Code\ Cache/*	Arc code cache	
+Browsers	~/Library/Application\ Support/Arc/*/GPUCache/*	Arc GPU cache	
+Browsers	~/Library/Application\ Support/Arc/*/DawnCache/*	Arc Dawn cache	
+Browsers	~/Library/Application\ Support/Arc/*/GrShaderCache/*	Arc GR shader cache	
+Browsers	~/Library/Application\ Support/Arc/*/GraphiteDawnCache/*	Arc Graphite Dawn cache	
+Browsers	~/Library/Application\ Support/Arc/ShaderCache/*	Arc shader cache	
+Browsers	~/Library/Application\ Support/Arc/GrShaderCache/*	Arc GR shader cache	
+Browsers	~/Library/Application\ Support/Arc/GraphiteDawnCache/*	Arc Dawn cache	
+Browsers	~/Library/Application\ Support/Arc/Crashpad/completed/*	Arc crash reports	
+Browsers	~/Library/Application\ Support/Arc/User\ Data/*/Code\ Cache/*	Arc code cache	
+Browsers	~/Library/Application\ Support/Arc/User\ Data/*/GPUCache/*	Arc GPU cache	
+Browsers	~/Library/Application\ Support/Arc/User\ Data/*/DawnCache/*	Arc Dawn cache	
+Browsers	~/Library/Application\ Support/Arc/User\ Data/*/GrShaderCache/*	Arc GR shader cache	
+Browsers	~/Library/Application\ Support/Arc/User\ Data/*/GraphiteDawnCache/*	Arc Graphite Dawn cache	
+Browsers	~/Library/Application\ Support/Arc/User\ Data/ShaderCache/*	Arc shader cache	
+Browsers	~/Library/Application\ Support/Arc/User\ Data/GrShaderCache/*	Arc GR shader cache	
+Browsers	~/Library/Application\ Support/Arc/User\ Data/GraphiteDawnCache/*	Arc Dawn cache	
+Browsers	~/Library/Application\ Support/Arc/User\ Data/component_crx_cache/*	Arc component CRX cache	
+Browsers	~/Library/Application\ Support/Arc/User\ Data/extensions_crx_cache/*	Arc extensions CRX cache	
+Browsers	~/Library/Application\ Support/Arc/User\ Data/Crashpad/completed/*	Arc crash reports	
+Browsers	~/Library/Caches/company.thebrowser.dia/*	Dia cache	
+Browsers	~/Library/Caches/Dia/User\ Data/*/Cache/*	Dia HTTP cache	
+Browsers	~/Library/Caches/Dia/User\ Data/*/Code\ Cache/*	Dia code cache	
+Browsers	~/Library/Application\ Support/Dia/User\ Data/GraphiteDawnCache/*	Dia Graphite Dawn cache	
+Browsers	~/Library/Application\ Support/Dia/User\ Data/GPUPersistentCache/*	Dia GPU cache	
+Browsers	~/Library/Application\ Support/Dia/User\ Data/component_crx_cache/*	Dia component CRX cache	
+Browsers	~/Library/Application\ Support/Dia/User\ Data/extensions_crx_cache/*	Dia extensions CRX cache	
+Browsers	~/Library/Application\ Support/Dia/User\ Data/*/DawnGraphiteCache/*	Dia Dawn Graphite cache	
+Browsers	~/Library/Application\ Support/Dia/User\ Data/*/DawnWebGPUCache/*	Dia Dawn WebGPU cache	
+Browsers	~/Library/Application\ Support/Dia/User\ Data/*/GPUCache/*	Dia GPU cache	
+Browsers	~/Library/Caches/BraveSoftware/Brave-Browser/*	Brave cache	
+Browsers	~/Library/Application\ Support/BraveSoftware/Brave-Browser/*/Application\ Cache/*	Brave app cache	
+Browsers	~/Library/Application\ Support/BraveSoftware/Brave-Browser/*/Code\ Cache/*	Brave code cache	
+Browsers	~/Library/Application\ Support/BraveSoftware/Brave-Browser/*/GPUCache/*	Brave GPU cache	
+Browsers	~/Library/Application\ Support/BraveSoftware/Brave-Browser/*/DawnCache/*	Brave Dawn cache	
+Browsers	~/Library/Application\ Support/BraveSoftware/Brave-Browser/*/GrShaderCache/*	Brave GR shader cache	
+Browsers	~/Library/Application\ Support/BraveSoftware/Brave-Browser/*/GraphiteDawnCache/*	Brave Graphite Dawn cache	
+Browsers	~/Library/Application\ Support/BraveSoftware/Brave-Browser/component_crx_cache/*	Brave component CRX cache	
+Browsers	~/Library/Application\ Support/BraveSoftware/Brave-Browser/ShaderCache/*	Brave shader cache	
+Browsers	~/Library/Application\ Support/BraveSoftware/Brave-Browser/GrShaderCache/*	Brave GR shader cache	
+Browsers	~/Library/Application\ Support/BraveSoftware/Brave-Browser/GraphiteDawnCache/*	Brave Dawn cache	
+Browsers	~/Library/Application\ Support/BraveSoftware/Brave-Browser/Crashpad/completed/*	Brave crash reports	
+Browsers	~/Library/Caches/net.imput.helium/*	Helium cache	
+Browsers	~/Library/Application\ Support/net.imput.helium/*/GPUCache/*	Helium GPU cache	
+Browsers	~/Library/Application\ Support/net.imput.helium/component_crx_cache/*	Helium component cache	
+Browsers	~/Library/Application\ Support/net.imput.helium/extensions_crx_cache/*	Helium extensions cache	
+Browsers	~/Library/Application\ Support/net.imput.helium/GrShaderCache/*	Helium shader cache	
+Browsers	~/Library/Application\ Support/net.imput.helium/GraphiteDawnCache/*	Helium Dawn cache	
+Browsers	~/Library/Application\ Support/net.imput.helium/ShaderCache/*	Helium shader cache	
+Browsers	~/Library/Application\ Support/net.imput.helium/*/Application\ Cache/*	Helium app cache	
+Browsers	~/Library/Caches/Yandex/YandexBrowser/*	Yandex cache	
+Browsers	~/Library/Application\ Support/Yandex/YandexBrowser/ShaderCache/*	Yandex shader cache	
+Browsers	~/Library/Application\ Support/Yandex/YandexBrowser/GrShaderCache/*	Yandex GR shader cache	
+Browsers	~/Library/Application\ Support/Yandex/YandexBrowser/GraphiteDawnCache/*	Yandex Dawn cache	
+Browsers	~/Library/Application\ Support/Yandex/YandexBrowser/*/GPUCache/*	Yandex GPU cache	
+Browsers	~/Library/Caches/com.operasoftware.Opera/*	Opera cache	
+Browsers	~/Library/Caches/com.vivaldi.Vivaldi/*	Vivaldi cache	
+Browsers	~/Library/Application\ Support/Vivaldi/*/Code\ Cache/*	Vivaldi code cache	
+Browsers	~/Library/Application\ Support/Vivaldi/*/GPUCache/*	Vivaldi GPU cache	
+Browsers	~/Library/Application\ Support/Vivaldi/*/DawnCache/*	Vivaldi Dawn cache	
+Browsers	~/Library/Application\ Support/Vivaldi/*/GrShaderCache/*	Vivaldi GR shader cache	
+Browsers	~/Library/Application\ Support/Vivaldi/*/GraphiteDawnCache/*	Vivaldi Graphite Dawn cache	
+Browsers	~/Library/Application\ Support/Vivaldi/ShaderCache/*	Vivaldi shader cache	
+Browsers	~/Library/Application\ Support/Vivaldi/GrShaderCache/*	Vivaldi GR shader cache	
+Browsers	~/Library/Application\ Support/Vivaldi/GraphiteDawnCache/*	Vivaldi Dawn cache	
+Browsers	~/Library/Application\ Support/Vivaldi/Crashpad/completed/*	Vivaldi crash reports	
+Browsers	~/Library/Caches/Comet/*	Comet cache	
+Browsers	~/Library/Caches/com.kagi.kagimacOS/*	Orion cache	
+Browsers	~/Library/Caches/zen/*	Zen cache	
+Browsers	~/Library/Caches/com.tencent.QQBrowser3/*	QQ Browser cache	
+Browsers	~/Library/Application\ Support/QQBrowser3/*/Code\ Cache/*	QQ Browser code cache	
+Browsers	~/Library/Application\ Support/QQBrowser3/*/GPUCache/*	QQ Browser GPU cache	
+Browsers	~/Library/Application\ Support/QQBrowser3/ShaderCache/*	QQ Browser shader cache	
+Browsers	~/Library/Application\ Support/QQBrowser3/GrShaderCache/*	QQ Browser GR shader cache	
+Browsers	~/Library/Application\ Support/QQBrowser3/GraphiteDawnCache/*	QQ Browser Dawn cache	
+Browsers	~/Library/Application\ Support/QQBrowser3/component_crx_cache/*	QQ Browser component cache	
+Browsers	~/Library/Application\ Support/QQBrowser3/Crashpad/completed/*	QQ Browser crash reports	
+Browsers	~/Library/Application\ Support/Google/Chrome/*/Application\ Cache/*	Chrome app cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/*/Code\ Cache/*	Chrome code cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/*/GPUCache/*	Chrome GPU cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/*/DawnCache/*	Chrome Dawn cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/*/GrShaderCache/*	Chrome GR shader cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/*/GraphiteDawnCache/*	Chrome Graphite Dawn cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/component_crx_cache/*	Chrome component CRX cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/ShaderCache/*	Chrome shader cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/GrShaderCache/*	Chrome GR shader cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/GraphiteDawnCache/*	Chrome Dawn cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/Crashpad/completed/*	Chrome crash reports	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/OptGuideOnDeviceModel/*	Chrome on-device model cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/OptGuideOnDeviceClassifierModel/*	Chrome on-device classifier cache	Chrome
+Browsers	~/Library/Application\ Support/Google/Chrome/optimization_guide_model_store/*	Chrome optimization guide models	Chrome
+Browsers	~/Library/Caches/Firefox/*	Firefox cache	Firefox
+Browsers	~/Library/Application\ Support/Firefox/Profiles/*/cache2/*	Firefox profile cache	Firefox
+Developer tools	~/Library/Caches/Homebrew/downloads/*	Homebrew cache	
+Developer tools	~/.rbenv/cache/*	rbenv download cache	
+Developer tools	~/.gem/specs/*	gem spec cache	
+Developer tools	~/.gem/ruby/*/cache/*.gem	gem package cache	
+Developer tools	~/.bundle/cache/*	Ruby Bundler cache	
+Developer tools	~/Library/Caches/com.sequel-ace.sequel-ace/*	Sequel Ace cache	
+Developer tools	~/Library/Caches/com.eggerapps.Sequel-Pro/*	Sequel Pro cache	
+Developer tools	~/Library/Caches/redis-desktop-manager/*	Redis Desktop Manager cache	
+Developer tools	~/Library/Caches/com.navicat.*	Navicat cache	
+Developer tools	~/Library/Caches/com.dbeaver.*	DBeaver cache	
+Developer tools	~/Library/Caches/com.redis.RedisInsight	Redis Insight cache	
+Developer tools	~/.hex/cache/*	Hex cache	
+Developer tools	~/.cpan/build/*	CPAN build artifacts	
+Developer tools	~/Library/Caches/com.unity3d.*/*	Unity cache	
+Developer tools	~/Library/Caches/com.mongodb.compass/*	MongoDB Compass cache	
+Developer tools	~/Library/Caches/com.figma.Desktop/*	Figma cache	
+Developer tools	~/Library/Caches/com.github.GitHubDesktop/*	GitHub Desktop cache	
+Developer tools	~/Library/Caches/SentryCrash/*	Sentry crash reports	
+Developer tools	~/Library/Caches/KSCrash/*	KSCrash reports	
+Developer tools	~/Library/Caches/com.crashlytics.data/*	Crashlytics data	
+Developer tools	~/Library/Application\ Support/Antigravity/Cache/*	Antigravity cache	
+Developer tools	~/Library/Application\ Support/Antigravity/Code\ Cache/*	Antigravity code cache	
+Developer tools	~/Library/Application\ Support/Antigravity/GPUCache/*	Antigravity GPU cache	
+Developer tools	~/Library/Application\ Support/Antigravity/DawnGraphiteCache/*	Antigravity Dawn cache	
+Developer tools	~/Library/Application\ Support/Antigravity/DawnWebGPUCache/*	Antigravity WebGPU cache	
+Developer tools	~/Library/Application\ Support/Filo/production/Cache/*	Filo cache	
+Developer tools	~/Library/Application\ Support/Filo/production/Code\ Cache/*	Filo code cache	
+Developer tools	~/Library/Application\ Support/Filo/production/GPUCache/*	Filo GPU cache	
+Developer tools	~/Library/Application\ Support/Filo/production/DawnGraphiteCache/*	Filo Dawn cache	
+Developer tools	~/Library/Application\ Support/Filo/production/DawnWebGPUCache/*	Filo WebGPU cache	
+Developer tools	~/Library/Application\ Support/Claude/Cache/*	Claude cache	
+Developer tools	~/Library/Application\ Support/Claude/Code\ Cache/*	Claude code cache	
+Developer tools	~/Library/Application\ Support/Claude/GPUCache/*	Claude GPU cache	
+Developer tools	~/Library/Application\ Support/Claude/DawnGraphiteCache/*	Claude Dawn cache	
+Developer tools	~/Library/Application\ Support/Claude/DawnWebGPUCache/*	Claude WebGPU cache	
+Developer tools	~/Library/Application\ Support/Claude/sentry/*	Claude sentry cache	
+Developer tools	~/Library/Application\ Support/Qoder/Cache/*	Qoder cache	
+Developer tools	~/Library/Application\ Support/Qoder/CachedData/*	Qoder cached data	
+Developer tools	~/Library/Application\ Support/Qoder/CachedExtensionVSIXs/*	Qoder extension cache	
+Developer tools	~/Library/Application\ Support/Qoder/Code\ Cache/*	Qoder code cache	
+Developer tools	~/Library/Application\ Support/Qoder/GPUCache/*	Qoder GPU cache	
+Developer tools	~/Library/Application\ Support/Qoder/DawnGraphiteCache/*	Qoder Dawn cache	
+Developer tools	~/Library/Application\ Support/Qoder/DawnWebGPUCache/*	Qoder WebGPU cache	
+Developer tools	~/Library/Application\ Support/Qoder/logs/*	Qoder logs	
+Developer tools	~/.cache/prisma/*	Prisma cache	
+Developer tools	~/.cache/opencode/*	OpenCode cache	
+Developer tools	~/Library/Application\ Support/com.wondershare.Installer/*	Wondershare installer payload	
+Developer tools	~/.composer/cache/*	PHP Composer cache (legacy)	
+Developer tools	~/Library/Caches/composer/*	PHP Composer cache	
+Developer tools	~/.cache/bazel/*	Bazel cache	
+Developer tools	~/.cache/zig/*	Zig cache	
+Developer tools	~/.cache/curl/*	curl cache	
+Developer tools	~/.cache/wget/*	wget cache	
+Developer tools	~/Library/Caches/curl/*	macOS curl cache	
+Developer tools	~/Library/Caches/wget/*	macOS wget cache	
+Developer tools	~/.kube/cache/*	Kubernetes cache	
+Developer tools	~/.local/share/containers/storage/tmp/*	Container storage temp	
+Developer tools	~/.aws/cli/cache/*	AWS CLI cache	
+Developer tools	~/.config/gcloud/logs/*	Google Cloud logs	
+Developer tools	~/.azure/logs/*	Azure CLI logs	
+Developer tools	~/.docker/buildx/cache/*	Docker BuildX cache	
+Developer tools	~/.opam/download-cache/*	Opam cache	
+Developer tools	~/Library/Caches/Google/AndroidStudio*/*	Android Studio cache	
+Developer tools	~/.android/build-cache/*	Android build cache	
+Developer tools	~/.android/cache/*	Android SDK cache	
+Developer tools	~/.cache/swift-package-manager/*	Swift package manager cache	
+Developer tools	~/Library/Caches/org.swift.swiftpm/*	Swift package manager library cache	
+Developer tools	~/.expo/expo-go/*	Expo Go cache	
+Developer tools	~/.expo/android-apk-cache/*	Expo Android APK cache	
+Developer tools	~/.expo/ios-simulator-app-cache/*	Expo iOS simulator app cache	
+Developer tools	~/.expo/native-modules-cache/*	Expo native modules cache	
+Developer tools	~/.expo/schema-cache/*	Expo schema cache	
+Developer tools	~/.expo/template-cache/*	Expo template cache	
+Developer tools	~/.expo/versions-cache/*	Expo versions cache	
+Developer tools	~/.cache/typescript/*	TypeScript cache	
+Developer tools	~/.cache/electron/*	Electron cache	
+Developer tools	~/.cache/node-gyp/*	node-gyp cache	
+Developer tools	~/.node-gyp/*	node-gyp build cache	
+Developer tools	~/.turbo/cache/*	Turbo cache	
+Developer tools	~/.vite/cache/*	Vite cache	
+Developer tools	~/.cache/vite/*	Vite global cache	
+Developer tools	~/.cache/webpack/*	Webpack cache	
+Developer tools	~/.parcel-cache/*	Parcel cache	
+Developer tools	~/.cache/eslint/*	ESLint cache	
+Developer tools	~/.cache/prettier/*	Prettier cache	
+Developer tools	~/Library/Application\ Support/Code/logs/*	VS Code logs	
+Developer tools	~/Library/Application\ Support/Code/Cache/*	VS Code cache	
+Developer tools	~/Library/Application\ Support/Code/CachedExtensions/*	VS Code extension cache	
+Developer tools	~/Library/Application\ Support/Code/CachedData/*	VS Code data cache	
+Developer tools	~/Library/Application\ Support/Code/WebStorage/*/CacheStorage/*	VS Code webview cache	
+Developer tools	~/Library/Caches/com.sublimetext.*/*	Sublime Text cache	
+Developer tools	~/Library/Caches/Zed/*	Zed cache	
+Developer tools	~/Library/Application\ Support/Zed/node/cache/*	Zed npm cache	
+Developer tools	~/Library/Application\ Support/Zed/node/node-v*/cache/*	Zed npm cache	
+Developer tools	~/Library/Logs/Zed/*	Zed logs	
+Developer tools	~/Library/Application\ Support/CodeBuddyExtension/Cache/*	CodeBuddy Extension cache	
+Developer tools	~/Library/Application\ Support/CodeBuddyExtension/logs/*	CodeBuddy Extension logs	
+Developer tools	~/Library/Application\ Support/CodeBuddy\ CN/Cache/*	CodeBuddy CN cache	
+Developer tools	~/Library/Application\ Support/CodeBuddy\ CN/CachedData/*	CodeBuddy CN cached data	
+Developer tools	~/Library/Application\ Support/CodeBuddy\ CN/CachedExtensionVSIXs/*	CodeBuddy CN extension cache	
+Developer tools	~/Library/Application\ Support/CodeBuddy\ CN/Code\ Cache/*	CodeBuddy CN code cache	
+Developer tools	~/Library/Application\ Support/CodeBuddy\ CN/GPUCache/*	CodeBuddy CN GPU cache	
+Developer tools	~/Library/Application\ Support/CodeBuddy\ CN/DawnGraphiteCache/*	CodeBuddy CN Dawn cache	
+Developer tools	~/Library/Application\ Support/CodeBuddy\ CN/DawnWebGPUCache/*	CodeBuddy CN WebGPU cache	
+Developer tools	~/Library/Application\ Support/CodeBuddy\ CN/logs/*	CodeBuddy CN logs	
+Developer tools	~/Library/Caches/com.postmanlabs.mac/*	Postman cache	
+Developer tools	~/Library/Caches/com.konghq.insomnia/*	Insomnia cache	
+Developer tools	~/Library/Caches/com.tinyapp.TablePlus/*	TablePlus cache	
+Developer tools	~/Library/Caches/com.getpaw.Paw/*	Paw API cache	
+Developer tools	~/Library/Caches/com.charlesproxy.charles/*	Charles Proxy cache	
+Developer tools	~/Library/Caches/com.proxyman.NSProxy/*	Proxyman cache	
+Developer tools	~/.gitconfig.lock	Git config lock	
+Developer tools	~/.gitconfig.bak*	Git config backup	
+Developer tools	~/.oh-my-zsh/cache/*	Oh My Zsh cache	
+Developer tools	~/.config/fish/fish_history.bak*	Fish shell backup	
+Developer tools	~/.bash_history.bak*	Bash history backup	
+Developer tools	~/.zsh_history.bak*	Zsh history backup	
+Developer tools	~/.cache/pre-commit/*	pre-commit cache	
+Developer tools	~/.pyenv/cache/*	pyenv cache	
+Developer tools	~/.cache/poetry/*	Poetry cache	
+Developer tools	~/Library/Caches/pypoetry/artifacts/*	Poetry artifacts cache	
+Developer tools	~/Library/Caches/pypoetry/cache/*	Poetry package cache	
+Developer tools	~/.cache/ruff/*	Ruff cache	
+Developer tools	~/.cache/mypy/*	MyPy cache	
+Developer tools	~/.pytest_cache/*	Pytest cache	
+Developer tools	~/.jupyter/runtime/*	Jupyter runtime cache	
+Developer tools	~/.tnpm/_cacache/*	tnpm cache directory	
+Developer tools	~/.tnpm/_logs/*	tnpm logs	
+Developer tools	~/.yarn/cache/*	Yarn cache	
+Developer tools	~/Library/Caches/Yarn/*	Yarn v1 cache	
+Developer tools	~/.cache/terraform/*	Terraform cache	
+Developer tools	~/.grafana/cache/*	Grafana cache	
+Developer tools	~/.prometheus/data/wal/*	Prometheus WAL cache	
+Developer tools	~/.jenkins/workspace/*/target/*	Jenkins workspace cache	
+Developer tools	~/.cache/gitlab-runner/*	GitLab Runner cache	
+Developer tools	~/.github/cache/*	GitHub Actions cache	
+Developer tools	~/.circleci/cache/*	CircleCI cache	
+Developer tools	~/.sonar/*	SonarQube cache	
+Developer tools	~/Library/Logs/JetBrains/*	JetBrains IDE logs	
+Apps & utilities	~/Library/Caches/com.valvesoftware.steam/*	Steam cache	
+Apps & utilities	~/Library/Application\ Support/Steam/htmlcache/*	Steam web cache	
+Apps & utilities	~/Library/Application\ Support/Steam/appcache/*	Steam app cache	
+Apps & utilities	~/Library/Application\ Support/Steam/depotcache/*	Steam depot cache	
+Apps & utilities	~/Library/Application\ Support/Steam/steamapps/shadercache/*	Steam shader cache	
+Apps & utilities	~/Library/Application\ Support/Steam/logs/*	Steam logs	
+Apps & utilities	~/Library/Caches/com.epicgames.EpicGamesLauncher/*	Epic Games cache	
+Apps & utilities	~/Library/Caches/com.blizzard.Battle.net/*	Battle.net cache	
+Apps & utilities	~/Library/Application\ Support/Battle.net/Cache/*	Battle.net app cache	
+Apps & utilities	~/Library/Caches/com.ea.*/*	EA Origin cache	
+Apps & utilities	~/Library/Caches/com.gog.galaxy/*	GOG Galaxy cache	
+Apps & utilities	~/Library/Caches/com.riotgames.*/*	Riot Games cache	
+Apps & utilities	~/Library/Application\ Support/minecraft/logs/*	Minecraft logs	
+Apps & utilities	~/Library/Application\ Support/minecraft/crash-reports/*	Minecraft crash reports	
+Apps & utilities	~/Library/Application\ Support/minecraft/webcache/*	Minecraft web cache	
+Apps & utilities	~/Library/Application\ Support/minecraft/webcache2/*	Minecraft web cache 2	
+Apps & utilities	~/.lunarclient/game-cache/*	Lunar Client game cache	
+Apps & utilities	~/.lunarclient/launcher-cache/*	Lunar Client launcher cache	
+Apps & utilities	~/.lunarclient/logs/*	Lunar Client logs	
+Apps & utilities	~/.lunarclient/offline/*/logs/*	Lunar Client offline logs	
+Apps & utilities	~/.lunarclient/offline/files/*/logs/*	Lunar Client offline file logs	
+Apps & utilities	~/Library/Caches/net.pcsx2.PCSX2/*	PCSX2 cache	
+Apps & utilities	~/Library/Application\ Support/PCSX2/cache/*	PCSX2 shader cache	
+Apps & utilities	~/Library/Logs/PCSX2/*	PCSX2 logs	
+Apps & utilities	~/Library/Caches/net.rpcs3.rpcs3/*	RPCS3 cache	
+Apps & utilities	~/Library/Application\ Support/rpcs3/logs/*	RPCS3 logs	
+Apps & utilities	~/Library/Caches/org.blenderfoundation.blender/*	Blender cache	
+Apps & utilities	~/Library/Caches/com.maxon.cinema4d/*	Cinema 4D cache	
+Apps & utilities	~/Library/Caches/com.sketchup.*/*	SketchUp cache	
+Apps & utilities	~/Library/Caches/com.runningwithcrayons.Alfred/*	Alfred cache	
+Apps & utilities	~/Library/Caches/cx.c3.theunarchiver/*	The Unarchiver cache	
+Apps & utilities	~/Library/Caches/com.cleanshot.*	CleanShot cache	
+Apps & utilities	~/Library/Caches/com.reincubate.camo	Camo cache	
+Apps & utilities	~/Library/Caches/com.xnipapp.xnip	Xnip cache	
+Apps & utilities	~/Library/Caches/com.todoist.mac.Todoist	Todoist cache	
+Apps & utilities	~/Library/Caches/com.any.do.*	Any.do cache	
+Apps & utilities	~/Library/Caches/com.readdle.smartemail-Mac	Spark cache	
+Apps & utilities	~/Library/Caches/com.airmail.*	Airmail cache	
+Apps & utilities	~/Library/Application\ Support/discord/Cache/*	Discord cache	
+Apps & utilities	~/Library/Application\ Support/legcord/Cache/*	Legcord cache	
+Apps & utilities	~/Library/Application\ Support/Slack/Cache/*	Slack cache	
+Apps & utilities	~/Library/Caches/us.zoom.xos/*	Zoom cache	
+Apps & utilities	~/Library/Caches/com.tencent.xinWeChat/*	WeChat cache	
+Apps & utilities	~/Library/Caches/ru.keepcoder.Telegram/*	Telegram cache	
+Apps & utilities	~/Library/Caches/com.microsoft.teams2/*	Microsoft Teams cache	
+Apps & utilities	~/Library/Caches/net.whatsapp.WhatsApp/*	WhatsApp cache	
+Apps & utilities	~/Library/Caches/com.skype.skype/*	Skype cache	
+Apps & utilities	~/Library/Caches/com.tencent.meeting/*	Tencent Meeting cache	
+Apps & utilities	~/Library/Caches/com.tencent.WeWorkMac/*	WeCom cache	
+Apps & utilities	~/Library/Caches/com.tencent.qq/*	QQ cache	
+Apps & utilities	~/Library/Caches/com.feishu.*/*	Feishu cache	
+Apps & utilities	~/Library/Application\ Support/Microsoft/Teams/Cache/*	Microsoft Teams legacy cache	
+Apps & utilities	~/Library/Application\ Support/Microsoft/Teams/Application\ Cache/*	Microsoft Teams legacy application cache	
+Apps & utilities	~/Library/Application\ Support/Microsoft/Teams/Code\ Cache/*	Microsoft Teams legacy code cache	
+Apps & utilities	~/Library/Application\ Support/Microsoft/Teams/GPUCache/*	Microsoft Teams legacy GPU cache	
+Apps & utilities	~/Library/Application\ Support/Microsoft/Teams/logs/*	Microsoft Teams legacy logs	
+Apps & utilities	~/Library/Application\ Support/Microsoft/Teams/tmp/*	Microsoft Teams legacy temp files	
+Apps & utilities	~/Library/Caches/com.youdao.YoudaoDict	Youdao Dictionary cache	
+Apps & utilities	~/Library/Caches/com.eudic.*	Eudict cache	
+Apps & utilities	~/Library/Caches/com.bob-build.Bob	Bob Translation cache	
+Apps & utilities	~/Library/Caches/net.telestream.screenflow10/*	ScreenFlow cache	
+Apps & utilities	~/Library/Caches/com.apple.FinalCut/*	Final Cut Pro cache	
+Apps & utilities	~/Library/Caches/com.blackmagic-design.DaVinciResolve/*	DaVinci Resolve cache	
+Apps & utilities	~/Movies/CacheClip/*	DaVinci Resolve CacheClip	
+Apps & utilities	~/Library/Caches/com.adobe.PremierePro.*/*	Premiere Pro cache	
+Apps & utilities	~/Library/Caches/notion.id/*	Notion cache	
+Apps & utilities	~/Library/Caches/md.obsidian/*	Obsidian cache	
+Apps & utilities	~/Library/Caches/com.logseq.*/*	Logseq cache	
+Apps & utilities	~/Library/Caches/com.bear-writer.*/*	Bear cache	
+Apps & utilities	~/Library/Caches/com.evernote.*/*	Evernote cache	
+Apps & utilities	~/Library/Caches/com.yinxiang.*/*	Yinxiang Note cache	
+Apps & utilities	~/Library/Caches/com.spotify.client/*	Spotify cache	
+Apps & utilities	~/Library/Caches/com.apple.Music	Apple Music cache	
+Apps & utilities	~/Library/Caches/com.apple.podcasts	Apple Podcasts cache	
+Apps & utilities	~/Library/Containers/com.apple.podcasts/Data/tmp/StreamedMedia	Podcasts streamed media	
+Apps & utilities	~/Library/Containers/com.apple.podcasts/Data/tmp/*.heic	Podcasts artwork cache	
+Apps & utilities	~/Library/Containers/com.apple.podcasts/Data/tmp/*.img	Podcasts image cache	
+Apps & utilities	~/Library/Containers/com.apple.podcasts/Data/tmp/*CFNetworkDownload*.tmp	Podcasts download temp	
+Apps & utilities	~/Library/Caches/com.apple.TV/*	Apple TV cache	
+Apps & utilities	~/Library/Caches/tv.plex.player.desktop	Plex cache	
+Apps & utilities	~/Library/Caches/com.netease.163music	NetEase Music cache	
+Apps & utilities	~/Library/Caches/com.tencent.QQMusic/*	QQ Music cache	
+Apps & utilities	~/Library/Caches/com.tencent.QQMusicMac/*	QQ Music Mac cache	
+Apps & utilities	~/Library/Containers/com.tencent.QQMusicMac/Data/Library/Caches/*	QQ Music container cache	
+Apps & utilities	~/Library/Caches/com.kugou.mac/*	Kugou Music cache	
+Apps & utilities	~/Library/Caches/com.kuwo.mac/*	Kuwo Music cache	
+Apps & utilities	~/Library/Caches/com.colliderli.iina	IINA cache	
+Apps & utilities	~/Library/Caches/org.videolan.vlc	VLC cache	
+Apps & utilities	~/Library/Caches/io.mpv	MPV cache	
+Apps & utilities	~/Library/Caches/com.iqiyi.player	iQIYI cache	
+Apps & utilities	~/Library/Caches/com.tencent.tenvideo	Tencent Video cache	
+Apps & utilities	~/Library/Caches/tv.danmaku.bili/*	Bilibili cache	
+Apps & utilities	~/Library/Caches/com.douyu.*/*	Douyu cache	
+Apps & utilities	~/Library/Caches/com.huya.*/*	Huya cache	
+Apps & utilities	~/Library/Containers/com.wuziqi.SenPlayer/Data/tmp/videoCache/*	SenPlayer video cache	
+Apps & utilities	~/Library/Caches/smart.stremio*/*	Stremio cache	
+Apps & utilities	~/Library/Application\ Support/stremio/stremio-server/stremio-cache/*	Stremio server cache	
+Apps & utilities	~/Library/Caches/dd.work.exclusive4aliding/*	DingTalk iDingTalk cache	
+Apps & utilities	~/Library/Caches/com.alibaba.AliLang.osx/*	AliLang security component	
+Apps & utilities	~/Library/Application\ Support/iDingTalk/log/*	DingTalk logs	
+Apps & utilities	~/Library/Application\ Support/iDingTalk/holmeslogs/*	DingTalk holmes logs	
+Apps & utilities	~/Library/Caches/net.xmac.aria2gui	Aria2 cache	
+Apps & utilities	~/Library/Caches/org.m0k.transmission	Transmission cache	
+Apps & utilities	~/Library/Caches/com.qbittorrent.qBittorrent	qBittorrent cache	
+Apps & utilities	~/Library/Caches/com.downie.Downie-*	Downie cache	
+Apps & utilities	~/Library/Caches/com.folx.*/*	Folx cache	
+Apps & utilities	~/Library/Caches/com.charlessoft.pacifist/*	Pacifist cache	
+Apps & utilities	~/Library/Caches/com.openai.chat/*	ChatGPT cache	
+Apps & utilities	~/Library/Caches/com.anthropic.claudefordesktop/*	Claude desktop cache	
+Apps & utilities	~/Library/Logs/Claude/*	Claude logs	
+Apps & utilities	~/Library/Caches/com.lmstudio.lmstudio/*	LM Studio cache	
+Apps & utilities	~/Library/Caches/CCTClearcutLogger	Google Clearcut logs	
+Apps & utilities	~/Library/Caches/com.bohemiancoding.sketch3/*	Sketch cache	
+Apps & utilities	~/Library/Application\ Support/com.bohemiancoding.sketch3/cache/*	Sketch app cache	
+Apps & utilities	~/Library/Caches/Adobe/*	Adobe cache	
+Apps & utilities	~/Library/Caches/com.adobe.*/*	Adobe app caches	
+Apps & utilities	~/Library/Application\ Support/Adobe/Common/Media\ Cache\ Files/*	Adobe media cache files	
+Apps & utilities	~/Library/Caches/com.runjuu.Input-Source-Pro/*	Input Source Pro cache	
+Apps & utilities	~/Library/Caches/macos-wakatime.WakaTime/*	WakaTime cache	
+Apps & utilities	~/Library/Application\ Support/WeType/com.onevcat.Kingfisher.ImageCache.WeType/*	WeType image cache	
+Apps & utilities	~/Library/Application\ Support/WeType/DictUpdate/*	WeType dict update cache	
+Apps & utilities	~/Library/Application\ Support/mihomo-party/Cache/*	mihomo-party cache	
+Apps & utilities	~/Library/Application\ Support/mihomo-party/Code\ Cache/*	mihomo-party code cache	
+Apps & utilities	~/Library/Application\ Support/mihomo-party/GPUCache/*	mihomo-party GPU cache	
+Apps & utilities	~/Library/Application\ Support/mihomo-party/DawnGraphiteCache/*	mihomo-party Dawn cache	
+Apps & utilities	~/Library/Application\ Support/mihomo-party/DawnWebGPUCache/*	mihomo-party WebGPU cache	
+Apps & utilities	~/Library/Application\ Support/mihomo-party/logs/*	mihomo-party logs	
+Apps & utilities	~/Library/Caches/ws.stash.app.mac/*	Stash cache	
+Apps & utilities	~/.zcompdump*	Zsh completion cache	
+Apps & utilities	~/.lesshst	less history	
+Apps & utilities	~/.viminfo.tmp	Vim temporary files	
+Apps & utilities	~/.wget-hsts	wget HSTS cache	
+Apps & utilities	~/.cacher/logs/*	Cacher logs	
+Apps & utilities	~/.kite/logs/*	Kite logs	
+Apps & utilities	~/Library/Caches/dev.warp.Warp-Stable/*	Warp cache	
+Apps & utilities	~/Library/Logs/warp.log	Warp log	
+Apps & utilities	~/Library/Caches/SentryCrash/Warp/*	Warp Sentry crash reports	
+Apps & utilities	~/Library/Caches/com.mitchellh.ghostty/*	Ghostty cache	
+Apps & utilities	~/Library/Caches/com.teamviewer.*/*	TeamViewer cache	
+Apps & utilities	~/Library/Caches/com.anydesk.*/*	AnyDesk cache	
+Apps & utilities	~/Library/Caches/com.todesk.*/*	ToDesk cache	
+Apps & utilities	~/Library/Caches/com.sunlogin.*/*	Sunlogin cache	
+Apps & utilities	~/Library/Caches/com.tw93.MiaoYan/*	MiaoYan cache	
+Apps & utilities	~/Library/Caches/com.klee.desktop/*	Klee cache	
+Apps & utilities	~/Library/Caches/klee_desktop/*	Klee desktop cache	
+Apps & utilities	~/Library/Caches/com.orabrowser.app/*	Ora browser cache	
+Apps & utilities	~/Library/Caches/com.filo.client/*	Filo cache	
+Apps & utilities	~/Library/Caches/com.flomoapp.mac/*	Flomo cache	
+Apps & utilities	~/Library/Application\ Support/Quark/Cache/videoCache/*	Quark video cache	
+Apps & utilities	~/Library/Containers/com.ranchero.NetNewsWire-Evergreen/Data/Library/Caches/*	NetNewsWire cache	
+Apps & utilities	~/Library/Containers/com.ideasoncanvas.mindnode/Data/Library/Caches/*	MindNode cache	
+Apps & utilities	~/.cache/kaku/*	Kaku cache	
+Apps & utilities	~/Library/Application\ Support/spacedrive/thumbnails/*	Spacedrive thumbnail cache	
+Apps & utilities	~/Library/Containers/is.follow/Data/Library/Application\ Support/Folo/Cache/Cache_Data/*	Folo cache	
+Virtualization	~/Library/Caches/com.vmware.fusion	VMware Fusion cache	
+Virtualization	~/Library/Caches/com.parallels.*	Parallels cache	
+Virtualization	~/VirtualBox\ VMs/.cache	VirtualBox cache	
+Virtualization	~/Library/Caches/lima/download/by-url-sha256/*	Lima download cache	
+Virtualization	~/.vagrant.d/tmp/*	Vagrant temporary files	
+Virtualization	~/Library/Caches/com.utmapp.UTM/*	UTM app cache	
+Virtualization	~/Library/Containers/com.utmapp.UTM/Data/Library/Caches/*	UTM sandbox cache	
+Virtualization	~/Library/Containers/com.utmapp.UTM/Data/tmp/*	UTM temporary files	
