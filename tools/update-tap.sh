@@ -56,7 +56,12 @@ class Pcleaner < Formula
 end
 EOF
 
+# Commit with the same identity as this repository (e.g. a GitHub noreply address).
+name="$(git -C "$(dirname "$0")/.." config user.name)"
+email="$(git -C "$(dirname "$0")/.." config user.email)"
 cd "$work/tap"
+git config user.name "$name"
+git config user.email "$email"
 git add Formula/pcleaner.rb
 if git diff --cached --quiet; then
   echo "Tap already points at ${version}."
