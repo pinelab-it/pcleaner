@@ -26,12 +26,10 @@ class Pcleaner < Formula
 
   depends_on :macos
 
-  on_arm do
+  if Hardware::CPU.arm?
     url "https://github.com/${repo}/releases/download/${version}/pcleaner-${version}-aarch64-apple-darwin.tar.gz"
     sha256 "${arm}"
-  end
-
-  on_intel do
+  else
     url "https://github.com/${repo}/releases/download/${version}/pcleaner-${version}-x86_64-apple-darwin.tar.gz"
     sha256 "${intel}"
   end
@@ -67,6 +65,6 @@ if git diff --cached --quiet; then
   echo "Tap already points at ${version}."
   exit 0
 fi
-git commit --quiet -m "pcleaner ${version}"
+git commit --quiet -m "pcleaner ${version}${MESSAGE_SUFFIX:-}"
 git push --quiet origin HEAD
 echo "Tap updated: brew install pinelab-it/tap/pcleaner"
