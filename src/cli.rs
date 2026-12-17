@@ -253,6 +253,7 @@ const TEMPLATE: &str = r#"# pcleaner personal rules: they stay on this Mac and a
 # [[versions]]
 # path = "~/.my-sdk/versions"
 # kind = "versions"        # versions (35.0.0) | prefixed (name-1.2.3) | newest (by date)
+# files = false            # true when each version is one file (or symlink), not a folder
 
 # Never clean these, whatever rule finds them:
 # [[protect]]
@@ -311,7 +312,8 @@ pub fn rules_command(init: bool, json: bool) -> i32 {
         "versions": rules.versions.iter().map(|r| json!({
             "path": r.path,
             "kind": r.kind,
-            "older": sized(crate::local::matches(&r.path).iter().filter(|d| d.is_dir()).flat_map(|d| crate::toolchains::older_in(d, crate::local::kind_of(&r.kind))).map(|(p, _)| p).collect()),
+            "files": r.files,
+            "older": sized(crate::local::matches(&r.path).iter().filter(|d| d.is_dir()).flat_map(|d| crate::toolchains::older_in(d, crate::local::kind_of(&r.kind), r.files)).map(|(p, _)| p).collect()),
         })).collect::<Vec<_>>(),
         "protect": rules.protect.iter().map(|r| json!({
             "path": r.path,

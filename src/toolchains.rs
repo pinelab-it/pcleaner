@@ -49,6 +49,9 @@ const HOLDERS: &[(&str, Kind)] = &[
     ("~/Library/Application Support/VSCodium/CachedData", Kind::Newest),
 ];
 
+/// Folders holding one *file* per version (a self-contained binary each).
+const FILE_HOLDERS: &[(&str, Kind)] = &[("~/.local/share/claude/versions", Kind::Versions)];
+
 /// Numbers in a version string: "android-36.1" → [36, 1].
 pub fn version_key(name: &str) -> Vec<u64> {
     name.split(|c: char| !c.is_ascii_digit()).filter(|s| !s.is_empty()).filter_map(|s| s.parse().ok()).collect()
@@ -70,14 +73,20 @@ fn modified(path: &PathBuf) -> SystemTime {
     fs::symlink_metadata(path).and_then(|m| m.modified()).unwrap_or(SystemTime::UNIX_EPOCH)
 }
 
-/// Real (non-symlink, non-hidden) folders inside `dir`.
-fn folders(dir: &PathBuf) -> Vec<PathBuf> {
+/// Non-hidden entries inside `dir`: real folders only, or with `files` also files and
+/// symlinks (tools that keep one binary per version, like `~/.local/share/claude/versions`).
+fn entries(dir: &PathBuf, files: bool) -> Vec<PathBuf> {
     let Ok(rd) = fs::read_dir(dir) else { return Vec::new() };
     rd.flatten()
         .filter(|e| !e.file_name().to_string_lossy().starts_with('.'))
-        .filter(|e| e.file_type().map(|t| t.is_dir()).unwrap_or(false))
+        .filter(|e| e.file_type().map(|t| t.is_dir() || (files && (t.is_file() || t.is_symlink()))).unwrap_or(false))
         .map(|e| e.path())
         .collect()
+}
+
+#[cfg(test)]
+fn folders(dir: &PathBuf) -> Vec<PathBuf> {
+    entries(dir, false)
 }
 
 /// All but the newest of `group`, each with the name of the version that is kept.
@@ -103,9 +112,11 @@ fn holders(pattern: &str) -> Vec<PathBuf> {
     glob::glob(&full.to_string_lossy()).map(|g| g.flatten().filter(|p| p.is_dir()).collect()).unwrap_or_default()
 }
 
-/// Older versions inside `dir` (each with the version that is kept).
-pub fn older_in(dir: &PathBuf, kind: Kind) -> Vec<(PathBuf, String)> {
-    let children = folders(dir);
+/// Older versions inside `dir` (each with the version that is kept). With `files`, single
+/// files and symlinks are versions too (a symlink can be the newest and is never offered
+/// for deletion: only the version it points past is).
+pub fn older_in(dir: &PathBuf, kind: Kind, files: bool) -> Vec<(PathBuf, String)> {
+    let children = entries(dir, files);
     match kind {
         Kind::Versions => older(
             children.into_iter().filter(|p| p.file_name().is_some_and(|n| !version_key(&n.to_string_lossy()).is_empty())).collect(),
@@ -132,13 +143,14 @@ pub fn category() -> Option<Category> {
         "Older SDK & toolchain versions",
         "Older versions kept next to a newer one: Android SDK build-tools/NDK/platforms, Arduino cores and tools, \
          ESP-IDF tools, .NET SDKs, Godot export templates, editor extensions, Playwright browsers, JetBrains and \
-         Android Studio settings of old releases. The newest version is always kept.",
+         Android Studio settings of old releases, old Claude Code binaries. The newest version is always kept.",
         "A project pinned to an old version downloads it again (Android Gradle plugin, Arduino IDE, idf.py) or asks you to install it.",
     );
     cat.default_on = false;
-    for (pattern, kind) in HOLDERS {
+    let all = HOLDERS.iter().map(|(p, k)| (p, k, false)).chain(FILE_HOLDERS.iter().map(|(p, k)| (p, k, true)));
+    for (pattern, kind, files) in all {
         for dir in holders(pattern) {
-            for (path, kept) in older_in(&dir, *kind) {
+            for (path, kept) in older_in(&dir, *kind, files) {
                 cat.items.push(Item::new(path, format!("newer kept: {kept}")));
             }
         }
@@ -176,6 +188,22 @@ mod tests {
         assert_eq!(names, vec!["35.0.0", "36.0.0"]);
         assert!(old.iter().all(|(_, kept)| kept == "36.1.0"));
         assert!(older(vec![root.join("35.0.0")], false).is_empty(), "a single version is never offered");
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn file_versions_and_symlinks() {
+        let root = std::env::temp_dir().join(format!("pcleaner-test-filevers-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("bundles/2.1.351")).unwrap();
+        fs::write(root.join("2.1.339"), b"old").unwrap();
+        fs::write(root.join("2.1.348"), b"old").unwrap();
+        std::os::unix::fs::symlink(root.join("bundles/2.1.351"), root.join("2.1.351")).unwrap();
+        assert!(older_in(&root, Kind::Versions, false).is_empty(), "files are ignored unless asked");
+        let mut old: Vec<String> =
+            older_in(&root, Kind::Versions, true).iter().map(|(p, _)| p.file_name().unwrap().to_string_lossy().into_owned()).collect();
+        old.sort();
+        assert_eq!(old, vec!["2.1.339", "2.1.348"], "the symlinked newest is kept, the folder without a version is left alone");
         fs::remove_dir_all(root).unwrap();
     }
 }

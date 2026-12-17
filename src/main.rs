@@ -2,6 +2,7 @@
 
 mod caches;
 mod clean;
+mod clones;
 mod cli;
 mod local;
 mod model;

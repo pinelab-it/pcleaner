@@ -69,7 +69,7 @@ How to find candidates:
 1. Run `pcleaner --list --json --min-mb 200`. Look at `usage.entries` with a high `bytes` and `cleanable_bytes` of 0, starting with dot-folders and `~/Library/Application Support/*`.
 2. Investigate each one. List it (`ls`, `du -sh <dir>/*`), check what tool owns it, and confirm from the tool's documentation whether it's:
    - a **cache**: re-created or re-downloaded automatically → a `[[cache]]` rule;
-   - a **folder with one subfolder per version**, where only the newest is used → a `[[versions]]` rule;
+   - a **folder with one subfolder (or one file) per version**, where only the newest is used → a `[[versions]]` rule (`files = true` for files);
    - **user data or a working install** (models the user trained, toolchains in use, app libraries, game files) → leave it alone. If another rule matches it, add a `[[protect]]` rule.
 3. Propose the rules to the user, with what each would free and what happens afterwards. Write them only after the user agrees. Then run `pcleaner rules` to confirm the matches and sizes.
 
@@ -90,6 +90,7 @@ command = ["tool", "cache", "clean"]   # optional: prefer the tool's own cleanup
 [[versions]]
 path = "~/.tool/sdks"         # glob allowed
 kind = "versions"             # versions (35.0.0) | prefixed (name-1.2.3) | newest (by date)
+files = false                 # true when each version is one file/symlink (e.g. a binary per version)
 
 [[protect]]
 path = "~/.tool/models"

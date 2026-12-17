@@ -16,6 +16,7 @@
 //! [[versions]]                      # keep only the newest version in a folder
 //! path = "~/.foo/sdks"              # glob allowed
 //! kind = "versions"                 # versions | prefixed (name-1.2.3) | newest (by date)
+//! files = false                     # true: versions are single files/symlinks, not folders
 //!
 //! [[protect]]                       # never clean these (any category)
 //! path = "~/.grok/runtime*"
@@ -65,6 +66,9 @@ pub struct VersionsRule {
     pub path: String,
     #[serde(default = "default_kind")]
     pub kind: String,
+    /// Versions are single files (or symlinks), not only folders.
+    #[serde(default)]
+    pub files: bool,
 }
 
 fn default_kind() -> String {
@@ -177,7 +181,7 @@ pub fn categories(rules: &Rules) -> Vec<Category> {
         for rule in &rules.versions {
             let Ok(kind) = parse_kind(&rule.kind) else { continue };
             for dir in matches(&rule.path).into_iter().filter(|p| p.is_dir()) {
-                for (path, kept) in older_in(&dir, kind) {
+                for (path, kept) in older_in(&dir, kind, rule.files) {
                     cat.items.push(Item::new(path, format!("newer kept: {kept}")));
                 }
             }
