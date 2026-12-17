@@ -12,7 +12,7 @@ jobs:
   release:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Rust toolchains
         run: |
@@ -42,7 +42,7 @@ jobs:
           done
           (cd dist && shasum -a 256 *.tar.gz > checksums.txt && cat checksums.txt)
 
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: dist/*
           generate_release_notes: true
