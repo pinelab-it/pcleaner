@@ -238,6 +238,9 @@ fn remove_target(target: &Target, keep: &[PathBuf], dry: bool) -> Result<(), Str
         }
         return if dry { Ok(()) } else { system::clean(&target.path).map(|_| ()) };
     }
+    if fs::symlink_metadata(&target.path).is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound) {
+        return Ok(()); // removed since the scan (often by the app itself): gone, as asked
+    }
     if target.project || target.forced {
         still_safe(&target.path)?;
     }
@@ -255,10 +258,27 @@ fn remove_target(target: &Target, keep: &[PathBuf], dry: bool) -> Result<(), Str
     if target.forced {
         return move_to_trash(&target.path);
     }
-    remove_path(&target.path, keep).map_err(|e| match e.raw_os_error() {
-        Some(libc::EPERM) => "macOS doesn't allow removing this (privacy protection)".into(),
-        _ => e.to_string(),
-    })
+    match remove_path(&target.path, keep) {
+        Ok(()) => Ok(()),
+        // The app (or macOS) removed it between the scan and now: it is gone, as asked.
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(match e.raw_os_error() {
+            Some(libc::EPERM) => "macOS doesn't allow removing this (privacy protection)".into(),
+            Some(libc::EACCES) if in_trash(&target.path) && owned_by_root(&target.path) => {
+                "owned by root (installed by an installer): empty the Trash in Finder, it asks for your password".into()
+            }
+            _ => e.to_string(),
+        }),
+    }
+}
+
+fn in_trash(path: &Path) -> bool {
+    path.starts_with(crate::util::home().join(".Trash"))
+}
+
+fn owned_by_root(path: &Path) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    fs::symlink_metadata(path).map(|m| m.uid() == 0).unwrap_or(false)
 }
 
 /// Turn a tool's stderr into one readable line.
@@ -433,6 +453,14 @@ mod tests {
         assert_eq!(s.errors.len(), 1);
         assert_eq!(s.state, StepState::Done);
         fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn vanished_targets_count_as_done() {
+        let dir = fixture("vanished");
+        let target = Target { path: dir.join("gone.db-wal"), size: 10, forced: false, project: true, admin: false };
+        assert!(remove_target(&target, &[], false).is_ok(), "a file the app already removed is not a failure");
+        fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]
