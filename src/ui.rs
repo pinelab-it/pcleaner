@@ -263,7 +263,12 @@ impl App {
         let mut idx: Vec<usize> = (0..self.cats.len())
             .filter(|&i| {
                 let c = &self.cats[i];
-                c.found() > 0 || (c.admin && !c.items.is_empty()) || !c.size_known || !c.protected.is_empty() || c.group == Group::Projects
+                c.found() > 0
+                    || (c.admin && !c.items.is_empty())
+                    || !c.size_known
+                    || !c.protected.is_empty()
+                    || (c.group.audit() && !c.items.is_empty())
+                    || c.group == Group::Projects
             })
             .collect();
         idx.sort_by_key(|&i| (self.cats[i].group, std::cmp::Reverse(self.cats[i].found())));
@@ -489,7 +494,7 @@ impl App {
     fn items_view(&self, ci: usize) -> Option<ItemsView> {
         let cat = &self.cats[ci];
         let mut items: Vec<_> = cat.items.iter().collect();
-        items.sort_by(|a, b| b.net.cmp(&a.net));
+        items.sort_by_key(|i| std::cmp::Reverse(i.net));
         let kind = if cat.is_command() { EntryKind::Info } else { EntryKind::Item };
         let mut entries: Vec<Entry> = items
             .into_iter()
@@ -1279,7 +1284,7 @@ fn group_digits(n: u64) -> String {
     let s = n.to_string();
     let mut out = String::new();
     for (i, c) in s.chars().enumerate() {
-        if i > 0 && (s.len() - i) % 3 == 0 {
+        if i > 0 && (s.len() - i).is_multiple_of(3) {
             out.push(',');
         }
         out.push(c);
@@ -1344,7 +1349,7 @@ fn describe(cat: &Category, sel: &Selection, width: usize) -> Vec<Line<'static>>
     lines.push(Line::default());
 
     let mut items: Vec<_> = cat.items.iter().collect();
-    items.sort_by(|a, b| b.net.cmp(&a.net));
+    items.sort_by_key(|i| std::cmp::Reverse(i.net));
     if !items.is_empty() {
         let chosen = if on { items.iter().filter(|i| !sel.excluded.contains(&i.path)).count() } else { 0 };
         let mut head = format!("{} location{} found", items.len(), if items.len() == 1 { "" } else { "s" });
@@ -1405,6 +1410,7 @@ fn review_lines(step: &Step, lines: &mut Vec<Line<'static>>) {
     }
     let how = match &step.method {
         Method::Command(cmd) => format!("runs `{}`", cmd.join(" ")),
+        Method::Delete if step.trash => "moves to the Trash (recoverable)".into(),
         Method::Delete => "deletes permanently".into(),
     };
     let count = if is_command { "up to ".to_string() } else { format!("{} item{}, ", step.targets.len(), if step.targets.len() == 1 { "" } else { "s" }) };
@@ -1415,7 +1421,9 @@ fn review_lines(step: &Step, lines: &mut Vec<Line<'static>>) {
     ]));
     for t in &step.targets {
         let mut spans = vec![span(format!("      {:>9}  ", human(t.size)), fg(OK)), span(tilde(&t.path), Style::new())];
-        if t.forced {
+        if t.trash {
+            spans.push(span("   → Trash (restorable)", bold(WARN)));
+        } else if t.forced {
             spans.push(span("   → Trash (forced)", bold(WARN)));
         }
         lines.push(Line::from(spans));

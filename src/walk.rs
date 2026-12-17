@@ -65,13 +65,12 @@ pub struct WalkResult {
     pub home_total: u64,
     /// Every folder and file of at least USAGE_MIN bytes: path → (size, is folder).
     pub usage: HashMap<PathBuf, (u64, bool)>,
+    /// Symlinks whose target no longer exists (the stale cleanup removes them).
+    pub broken: Vec<PathBuf>,
 }
 
 /// Smallest folder or file the disk-usage view lists on its own.
 pub const USAGE_MIN: u64 = 8 * 1024 * 1024;
-
-/// Extra places a full-disk walk skips: other volumes and mounts, and the
-/// `/System/Volumes` mirror of the data volume (it would count everything twice).
 
 struct Shared<'a> {
     fda: bool,
@@ -84,6 +83,7 @@ struct Shared<'a> {
     sizes: Mutex<HashMap<PathBuf, u64>>,
     projects: Mutex<Vec<FoundProject>>,
     artifacts: Mutex<Vec<(PathBuf, usize)>>,
+    broken: Mutex<Vec<PathBuf>>,
     progress: &'a Progress,
 }
 
@@ -113,20 +113,44 @@ pub fn skipped_places() -> HashSet<PathBuf> {
     skip
 }
 
+/// Extra places a full-disk walk skips: other volumes and mounts, and the
+/// `/System/Volumes` mirror of the data volume (it would count everything twice).
 const FULL_DISK_SKIPS: &[&str] = &["/System/Volumes", "/Volumes", "/dev", "/home", "/net", "/Network", "/cores"];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn walk_reports_dangling_symlinks() {
+        let home = std::env::temp_dir().join(format!("pcleaner-test-walk-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&home);
+        fs::create_dir_all(home.join("sub/deep")).unwrap();
+        fs::write(home.join("sub/real"), "x").unwrap();
+        fs::write(home.join("sub/deep/real2"), "x").unwrap();
+        std::os::unix::fs::symlink("/nonexistent-nowhere", home.join("dead-link")).unwrap();
+        std::os::unix::fs::symlink(home.join("sub/real"), home.join("good-link")).unwrap();
+        std::os::unix::fs::symlink("/nonexistent", home.join("sub/deep/also-dead")).unwrap();
+        let progress = Progress::default();
+        let result = walk_tree(&home, false, &HashSet::new(), &progress, &|_, _, _| {});
+        let got: Vec<&Path> = result.broken.iter().map(|p| p.as_path()).collect();
+        assert_eq!(result.broken.len(), 2, "both dead links are found, the good one is not: {got:?}");
+        fs::remove_dir_all(home).unwrap();
+    }
+}
 
 /// Called while the walk runs with the projects and generated folders found so far
 /// (and the sizes of those already measured).
 pub type Snapshot<'a> = &'a (dyn Fn(&[FoundProject], &[(PathBuf, usize)], &HashMap<PathBuf, u64>) + Sync);
 
-/// Walk the home folder, or with `full` the whole startup disk (system and data).
-pub fn walk_tree(full: bool, wanted: &HashSet<PathBuf>, progress: &Progress, snapshot: Snapshot) -> WalkResult {
+/// Walk `root`: the home folder, or with `full` the whole startup disk (system and data).
+pub fn walk_tree(root: &Path, full: bool, wanted: &HashSet<PathBuf>, progress: &Progress, snapshot: Snapshot) -> WalkResult {
     let home = home();
     let mut skip = skipped_places();
     if full {
         skip.extend(FULL_DISK_SKIPS.iter().map(PathBuf::from));
     }
-    let root = if full { PathBuf::from("/") } else { home.clone() };
+    let root = if full { PathBuf::from("/") } else { root.to_path_buf() };
     let shared = Shared {
         fda: crate::util::full_disk_access(),
         home: home.clone(),
@@ -138,6 +162,7 @@ pub fn walk_tree(full: bool, wanted: &HashSet<PathBuf>, progress: &Progress, sna
         sizes: Mutex::new(HashMap::new()),
         projects: Mutex::new(Vec::new()),
         artifacts: Mutex::new(Vec::new()),
+        broken: Mutex::new(Vec::new()),
         progress,
     };
     let dev = fs::symlink_metadata(&home).map(|m| m.dev()).unwrap_or(0);
@@ -172,6 +197,7 @@ pub fn walk_tree(full: bool, wanted: &HashSet<PathBuf>, progress: &Progress, sna
     WalkResult {
         projects: shared.projects.into_inner().unwrap(),
         artifacts: shared.artifacts.into_inner().unwrap(),
+        broken: shared.broken.into_inner().unwrap(),
         sizes,
         total,
         home_total,
@@ -228,6 +254,10 @@ fn walk(dir: &Path, dev: u64, project: Option<usize>, classify: bool, sh: &Share
         } else {
             if !sh.links.first(&md) {
                 continue;
+            }
+            // A dangling symlink: remember it for the stale cleanup (removes the pointer only).
+            if md.is_symlink() && fs::metadata(&path).is_err() {
+                sh.broken.lock().unwrap().push(path.clone());
             }
             let size = allocated(&md);
             total += size;

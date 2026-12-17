@@ -2,7 +2,7 @@
 
 **See what's eating your Mac's disk, and clean what developer tools, AI models and apps leave behind, from one fast terminal screen.**
 
-pcleaner scans your whole home folder in about 2 seconds (or your whole disk in about 7). It finds every `node_modules`, build folder, tool cache, old SDK version and app cache. It shows how much each one takes and lets you clean exactly what you pick: one path, one category, or everything. Nothing is deleted until you've seen the complete list and pressed `y`.
+pcleaner scans your whole home folder in about 2 seconds (or your whole disk in about 7). It finds every `node_modules`, build folder, tool cache, old SDK version and app cache — plus stale user files, leftover app data, your own activity data, and background items worth a security look. It shows how much each one takes and lets you clean exactly what you pick: one path, one category, or everything. Nothing is deleted until you've seen the complete list and pressed `y`; stale files, personal data and security findings always go to the Trash instead.
 
 ```
  ◆ pcleaner   85.6 GB free of 245.1 GB   home folder 58.9 GB
@@ -95,6 +95,9 @@ Marks: `●` selected, `◐` partly selected, `○` not selected, `⚠` protecte
 | **System & app caches** | App caches and logs, browser caches, macOS app caches (Mole's rules) | ● |
 | | **Leftover browser app copies**: the code-sign clones Chrome, Edge, Brave… leave in `/var/folders/…/X/` (one whole browser per launch, often 100+ GB). The copy the running browser uses, and any made in the last hour, are kept | ● |
 | | Old system caches, logs and crash reports in `/Library` and `/private/var` (asks for your admin password) | ○ |
+| **Stale files** | Old installers (`.dmg`, `.pkg`, `.zip`…) in Downloads and Desktop, untouched downloads, leftover data of uninstalled apps (LaunchServices cross-check), old iPhone/iPad backups, dependencies of projects dormant for 6+ months, broken symlinks | ○, Trash |
+| **Personal data** | Shell and REPL histories, macOS's recent-item lists and download log, browser history and cookies per profile. Never passwords, bookmarks or extensions; browsers are skipped while running | ○, Trash |
+| **Security findings** | Background agents (LaunchAgents/LaunchDaemons) whose program is gone or unsigned, runs from a temp folder, runs a script or an inline shell command that downloads or decodes code, or uses an Apple-style name without being signed by Apple; stray key and credential files in Downloads/Desktop/Documents; SSH keys readable by others (report only, with the fix) | ○, Trash |
 | **Other** | Docker unused data, the Trash | ○ |
 
 For tools with their own cleanup command (`uv cache clean`, `npm cache clean`, `pnpm store prune`, `brew cleanup`, `dotnet nuget locals all --clear`, `docker system prune`), pcleaner runs that command instead of deleting files itself.
@@ -159,13 +162,20 @@ ln -s "$PWD/skill/pcleaner" ~/.claude/skills/pcleaner
 - common folder names (`build`, `dist`, `out`, `target`…) that aren't Git-ignored and have no build-tool fingerprint (`CMakeCache.txt`, `build.ninja`, a `Cargo.toml` next to `target`…);
 - dependency folders without their manifest (`node_modules` without `package.json`…);
 - projects with a running dev server;
-- paths in your Mole whitelist (`~/.config/mole/whitelist`).
+- paths in your Mole whitelist (`~/.config/mole/whitelist`);
+- report-only security findings: loose SSH-key permissions (with a `chmod` fix), root-owned launch items, macOS-protected paths.
+
+**Trash, second allowlist.** Everything under Stale files, Personal data and Security findings always goes to the **Trash**, never outright deleted, and only from a fixed, coded list of locations — home folder, Downloads/Desktop at top level, `Preferences`/`Containers`/`MobileSync/Backup`/`LaunchAgents`, the known browser history files — re-checked right before anything moves. These categories are never selected for you, and `clean --defaults` never includes them.
 
 **Re-checked before deleting.**
 - Every path is checked again right before it's removed.
-- App caches are skipped while their app is running (Chrome, Firefox, Gradle daemon…).
-- Deleting only happens inside known cache locations.
+- App caches are skipped while their app is running (Chrome, Firefox, Gradle daemon, Safari…).
+- Deleting cache categories only happens inside known cache locations.
 - Admin cleanup only removes *files* older than 7 days, with set names, inside a fixed list of system folders.
+
+### About the security audit
+
+pcleaner reports; it does not decide. Known malware checking stays with **Gatekeeper** (every quarantined download is verified before it can run) and **XProtect** (macOS's built-in definitions), which both work even without pcleaner installed. What Gatekeeper and XProtect don't do is tell you when a background item has rotted — a launch agent whose program is long gone, or a daemon pointing at a random script in your Downloads. That's the gap the persistence audit fills, in the spirit of open-source tools like KnockKnock, using Apple's own `plutil`/`codesign`/`lsregister` rather than shipping its own scanners. Findings are explained in plain language; you delete to the Trash or ignore.
 
 ## Disk usage and full-disk mode
 
@@ -189,7 +199,7 @@ Measured on an Apple Silicon MacBook (home folder: ~60 GB, ~700k files; full dis
 
 | Tool | Home folder | What it does |
 |---|---|---|
-| **pcleaner** | **2.2 s** | full analysis: projects + Git checks + 450 rules + usage tree |
+| **pcleaner** | **2.3 s** | full analysis: projects + Git checks + 450 rules + usage tree + the stale/privacy/security audits (their slow parts run during the scan; the LaunchServices cross-check is cached for 7 days) |
 | **pcleaner --full** | **7.2 s** | same, whole disk |
 | `dust` | 3.0 s | sizes only |
 | `du -sh ~` | 14.6 s | sizes only |
@@ -207,11 +217,15 @@ Git checks (one `git ls-files` + one `git check-ignore` per repo) ──► fina
 
 | File | Role |
 |---|---|
-| `src/walk.rs` | the parallel walk (one pass, same disk only, hard links counted once) |
+| `src/walk.rs` | the parallel walk (one pass, same disk only, hard links counted once, dead symlinks noted) |
 | `src/projects.rs` | project detection and safety rules |
 | `src/mole.rs` | Mole's rules and protection lists |
 | `src/caches.rs` | developer, AI and other caches |
 | `src/toolchains.rs` | older-version detection |
+| `src/stale.rs` | stale files: old installers, untouched downloads, leftover app data, old backups, dormant dependencies |
+| `src/security.rs` | the persistence and exposed-secrets audits (report-first, plutil/codesign/lsregister) |
+| `src/privacy.rs` | histories, recent-item lists, the download log, browser history and cookies |
+| `src/guard.rs` | the fixed locations anything Stale/Privacy/Security may be removed from |
 | `src/system.rs` | admin cleanup of system folders |
 | `src/clean.rs` | planning and running the cleanup |
 | `src/ui.rs` | the terminal interface (ratatui) |

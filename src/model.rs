@@ -9,11 +9,15 @@ pub enum Group {
     Dev,
     Ai,
     System,
+    Stale,
+    Privacy,
+    Security,
     Other,
 }
 
 impl Group {
-    pub const ALL: [Group; 5] = [Group::Projects, Group::Dev, Group::Ai, Group::System, Group::Other];
+    pub const ALL: [Group; 8] =
+        [Group::Projects, Group::Dev, Group::Ai, Group::System, Group::Stale, Group::Privacy, Group::Security, Group::Other];
 
     pub fn label(self) -> &'static str {
         match self {
@@ -21,6 +25,9 @@ impl Group {
             Group::Dev => "Developer caches",
             Group::Ai => "AI models (never pre-selected)",
             Group::System => "System & app caches",
+            Group::Stale => "Stale files (never pre-selected)",
+            Group::Privacy => "Personal data (never pre-selected)",
+            Group::Security => "Security findings (you decide)",
             Group::Other => "Other (never pre-selected)",
         }
     }
@@ -33,8 +40,30 @@ impl Group {
             Group::Ai => "Downloaded AI models. Large, but slow to download again, so only cleaned if you select them.",
             Group::System => "App caches, logs and browser caches, using Mole's cleaning rules and protection \
                 lists (including your Mole whitelist).",
+            Group::Stale => "User files nothing has touched in 6+ months: old installers, untouched downloads, \
+                leftover data of uninstalled apps, old iPhone backups and dependencies of dormant projects. \
+                Nothing is selected for you, and every removal goes to the Trash.",
+            Group::Privacy => "Your own activity data: shell and REPL histories, macOS's recent-item lists, \
+                its download log, and browser history and cookies. Opt-in only, moved to the Trash. \
+                Never passwords, bookmarks or extensions.",
+            Group::Security => "Findings worth a look, reported in plain language: background agents whose \
+                program is gone or unsigned, and private keys or credential files sitting in Downloads, \
+                Desktop, Documents or your home folder. pcleaner only reports; you decide each one. \
+                Known malware stays Gatekeeper's and XProtect's job.",
             Group::Other => "Bigger or riskier items. Only cleaned if you select them.",
         }
+    }
+
+    /// Groups whose items are user files or personal data: always moved to the Trash,
+    /// and only ever from the fixed locations in `guard.rs`.
+    pub fn trash(self) -> bool {
+        matches!(self, Group::Stale | Group::Privacy | Group::Security)
+    }
+
+    /// Groups that show findings to review; visible whenever they contain anything,
+    /// even when the bytes are zero (dead symlinks weigh nothing).
+    pub fn audit(self) -> bool {
+        matches!(self, Group::Stale | Group::Privacy | Group::Security)
     }
 }
 
@@ -94,6 +123,9 @@ pub struct Category {
     pub size_known: bool,
     /// Needs the admin password (system folders), cleaned with sudo.
     pub admin: bool,
+    /// User files and personal data: removals go to the Trash and are checked
+    /// against the fixed locations in `guard.rs` right before they happen.
+    pub trash: bool,
 }
 
 impl Category {
@@ -111,6 +143,7 @@ impl Category {
             estimate: None,
             size_known: true,
             admin: false,
+            trash: group.trash(),
         }
     }
 
@@ -140,6 +173,7 @@ impl Category {
     pub fn how(&self) -> String {
         match &self.method {
             Method::Command(cmd) => format!("runs `{}`", cmd.join(" ")),
+            Method::Delete if self.trash => "moves to the Trash (you can restore it)".into(),
             Method::Delete => "deletes permanently (force-selected protected paths go to the Trash)".into(),
         }
     }
