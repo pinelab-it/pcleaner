@@ -4,12 +4,16 @@ mod caches;
 mod clean;
 mod clones;
 mod cli;
+mod guard;
 mod local;
 mod model;
 mod mole;
+mod privacy;
 mod projects;
 mod scan;
+mod security;
 mod size;
+mod stale;
 mod system;
 mod toolchains;
 mod ui;
@@ -180,7 +184,7 @@ fn print_list(verbose: bool, full: bool) {
             println!("  {mark} {:<34} {:>5} paths {:>10}{protected}", cat.title, cat.items.len(), size);
             if verbose {
                 let mut items: Vec<_> = cat.items.iter().collect();
-                items.sort_by(|a, b| b.net.cmp(&a.net));
+                items.sort_by_key(|i| std::cmp::Reverse(i.net));
                 for item in items {
                     println!("        {:>10}  {}", util::human(item.net), util::tilde(&item.path));
                 }

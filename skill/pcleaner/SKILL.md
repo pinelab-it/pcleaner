@@ -14,7 +14,8 @@ If `pcleaner` is not on PATH, tell the user to install it (see the project READM
 
 - **Never delete without the user's explicit go-ahead for that exact plan.** Always show the plan first: a run without `--yes` deletes nothing.
 - Never force protected paths. pcleaner refuses to from the CLI; the interactive screen is the only place to force one, and only the user should do that.
-- Treat `projects:deps` (installed dependencies), `ai:*` (AI models), `other:*` (Docker, Trash), `dev:maven` and anything with `needs_admin: true` as things to clean only when the user asks for them by name. Re-downloading them can be slow or lose state.
+- Treat `projects:deps` (installed dependencies), `ai:*` (AI models), `other:*` (Docker, Trash), `stale:*`, `privacy:*`, `security:*`, `dev:maven` and anything with `needs_admin: true` as things to clean only when the user asks for them by name. Re-downloading them can be slow or lose state.
+- For `stale:*`, `privacy:*` and `security:*` show the user every individual item before cleaning (each has `to_trash: true`: removals go to the Trash). For `security:secrets` warn that a flagged file might be the only copy of a key or credential; the Trash brings it back, but say it first. `security:*` findings that appear under `protected` with `forceable: false` are report-only (loose SSH-key permissions with a `chmod` fix, root-owned launch items, macOS-protected paths): describe them and the fix, never try to delete them.
 - Never run pcleaner with `sudo`. System folders ask for the password themselves, in the user's own terminal.
 - Report sizes in human units (GB/MB), and say what happens after cleaning (each category's `after` field).
 
@@ -31,6 +32,7 @@ What the JSON contains:
 - `categories[]`: what can be cleaned.
   - `key`, `title`, `what`, `after`, `found_bytes`, `default_on`;
   - `method`: `delete`, or `command` with the tool's own cleanup command;
+  - `to_trash`: `true` when removals go to the Trash (stale files, personal data, security findings);
   - `items[]`: the paths, with `bytes`;
   - `protected[]`: with `reason`; `forceable: false` means never removed.
 - `usage.entries[]`: every folder or file of at least `min_bytes`, with `bytes` and `cleanable_bytes` (what pcleaner can clean inside it).

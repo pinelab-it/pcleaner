@@ -21,6 +21,12 @@ pub struct Target {
     pub project: bool,
     /// A system folder: its old files are removed with sudo.
     pub admin: bool,
+    /// User file or personal data: moved to the Trash, checked against `guard.rs`.
+    pub trash: bool,
+    /// The category key, used as the guard-rules key.
+    pub guard: String,
+    /// A dangling symlink: only the pointer is removed.
+    pub link: bool,
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -52,6 +58,8 @@ pub struct Step {
     pub freed: u64,
     pub current: String,
     pub errors: Vec<String>,
+    /// The category's removals go to the Trash instead of being deleted.
+    pub trash: bool,
 }
 
 impl Step {
@@ -98,6 +106,7 @@ pub fn plan(cats: &[&Category], sel: &Selection) -> Vec<Step> {
             freed: 0,
             current: String::new(),
             errors: Vec::new(),
+            trash: cat.trash,
         };
         if let Method::Command(cmd) = &cat.method {
             if which(&cmd[0]).is_none() {
@@ -152,6 +161,9 @@ pub fn plan(cats: &[&Category], sel: &Selection) -> Vec<Step> {
                 forced: false,
                 project: item.project.is_some(),
                 admin: cat.admin,
+                trash: cat.trash,
+                guard: cat.key.clone(),
+                link: cat.key == crate::stale::LINKS_KEY,
             });
         }
         for p in &cat.protected {
@@ -163,12 +175,15 @@ pub fn plan(cats: &[&Category], sel: &Selection) -> Vec<Step> {
                     forced: true,
                     project: p.project.is_some(),
                     admin: false,
+                    trash: false,
+                    guard: String::new(),
+                    link: false,
                 });
             } else {
                 step.protected.push((p.path.clone(), p.reason.clone(), p.forceable));
             }
         }
-        step.targets.sort_by(|a, b| b.size.cmp(&a.size));
+        step.targets.sort_by_key(|t| std::cmp::Reverse(t.size));
         steps.push(step);
     }
     steps
@@ -231,7 +246,48 @@ fn remove_path_once(path: &Path, keep: &[PathBuf]) -> std::io::Result<()> {
     Ok(())
 }
 
+/// Remove a dangling symlink, nothing else (`stale:broken`).
+fn remove_link(target: &Target, dry: bool) -> Result<(), String> {
+    let md = match fs::symlink_metadata(&target.path) {
+        Ok(md) => md,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(()), // gone, as asked
+        Err(e) => return Err(e.to_string()),
+    };
+    if !md.is_symlink() {
+        return Err("no longer a symlink, skipping".into());
+    }
+    if fs::metadata(&target.path).is_ok() {
+        return Err("the link now resolves, skipping".into());
+    }
+    if !crate::guard::ok_for_trash(&target.guard, &target.path) {
+        return Err("outside its category's fixed locations".into());
+    }
+    if dry {
+        return Ok(());
+    }
+    fs::remove_file(&target.path).map_err(|e| e.to_string())
+}
+
 fn remove_target(target: &Target, keep: &[PathBuf], dry: bool) -> Result<(), String> {
+    if target.link {
+        return remove_link(target, dry);
+    }
+    if target.trash {
+        if fs::symlink_metadata(&target.path).is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound) {
+            return Ok(()); // gone since the plan: done, as asked
+        }
+        if target.project || target.forced {
+            // A dependency of a dormant project: the same Git/symlink checks as always.
+            still_safe(&target.path)?;
+        }
+        if !crate::guard::ok_for_trash(&target.guard, &target.path) {
+            return Err("outside its category's fixed locations".into());
+        }
+        if dry {
+            return Ok(()); // every check above ran; nothing is touched
+        }
+        return move_to_trash(&target.path);
+    }
     if target.admin {
         if system::rule_for(&target.path).is_none() {
             return Err("not a system cleanup folder".into());
@@ -421,9 +477,9 @@ mod tests {
             group: Group::Projects,
             method: Method::Delete,
             targets: vec![
-                Target { path: a.clone(), size: 10, forced: false, project: true, admin: false },
-                Target { path: b.clone(), size: 5, forced: false, project: true, admin: false },
-                Target { path: nested_repo.clone(), size: 1, forced: false, project: true, admin: false },
+                Target { path: a.clone(), size: 10, forced: false, project: true, admin: false, trash: false, guard: String::new(), link: false },
+                Target { path: b.clone(), size: 5, forced: false, project: true, admin: false, trash: false, guard: String::new(), link: false },
+                Target { path: nested_repo.clone(), size: 1, forced: false, project: true, admin: false, trash: false, guard: String::new(), link: false },
             ],
             keep: vec![],
             command_paths: vec![],
@@ -436,6 +492,7 @@ mod tests {
             freed: 0,
             current: String::new(),
             errors: vec![],
+            trash: false,
         };
         // A dry run checks everything and reports, but deletes nothing.
         let dry = Arc::new(Mutex::new(vec![step.clone()]));
@@ -458,8 +515,39 @@ mod tests {
     #[test]
     fn vanished_targets_count_as_done() {
         let dir = fixture("vanished");
-        let target = Target { path: dir.join("gone.db-wal"), size: 10, forced: false, project: true, admin: false };
+        let target = Target {
+            path: dir.join("gone.db-wal"),
+            size: 10,
+            forced: false,
+            project: true,
+            admin: false,
+            trash: false,
+            guard: String::new(),
+            link: false,
+        };
         assert!(remove_target(&target, &[], false).is_ok(), "a file the app already removed is not a failure");
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn trash_targets_are_guarded() {
+        // No guard key, no trash: the second allowlist refuses even a planned path.
+        // (Existing, so the vanished-counts-as-done courtesy doesn't shortcut first.)
+        let dir = fixture("guarded");
+        let target = Target {
+            path: dir.join("some-file"),
+            size: 1,
+            forced: false,
+            project: false,
+            admin: false,
+            trash: true,
+            guard: String::new(),
+            link: false,
+        };
+        fs::write(&target.path, "x").unwrap();
+        let error = remove_target(&target, &[], false).unwrap_err();
+        assert!(error.contains("fixed locations"), "{error}");
+        assert!(target.path.exists(), "nothing was touched");
         fs::remove_dir_all(dir).unwrap();
     }
 

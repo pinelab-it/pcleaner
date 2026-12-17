@@ -43,6 +43,9 @@ pub fn group_key(group: Group) -> &'static str {
         Group::Dev => "dev",
         Group::Ai => "ai",
         Group::System => "system",
+        Group::Stale => "stale",
+        Group::Privacy => "privacy",
+        Group::Security => "security",
         Group::Other => "other",
     }
 }
@@ -53,7 +56,7 @@ fn category_json(cat: &Category) -> Value {
         Method::Command(cmd) => ("command", json!(cmd)),
     };
     let mut items: Vec<_> = cat.items.iter().collect();
-    items.sort_by(|a, b| b.net.cmp(&a.net));
+    items.sort_by_key(|i| std::cmp::Reverse(i.net));
     json!({
         "key": cat.key,
         "group": group_key(cat.group),
@@ -64,6 +67,7 @@ fn category_json(cat: &Category) -> Value {
         "command": command,
         "default_on": cat.default_on,
         "needs_admin": cat.admin,
+        "to_trash": cat.trash,
         "size_known": cat.size_known,
         "found_bytes": cat.found(),
         "items": items.iter().map(|i| json!({
@@ -88,7 +92,7 @@ pub fn list_json(out: &ScanOutput, min_usage: u64) -> Value {
     let mut cats: Vec<&Category> = out.categories.iter().filter(|c| visible(c)).collect();
     cats.sort_by_key(|c| (c.group, std::cmp::Reverse(c.found())));
     let mut usage: Vec<(&PathBuf, &(u64, bool))> = out.usage.iter().filter(|(_, (size, _))| *size >= min_usage).collect();
-    usage.sort_by(|a, b| b.1 .0.cmp(&a.1 .0));
+    usage.sort_by_key(|u| std::cmp::Reverse(u.1 .0));
     json!({
         "pcleaner": env!("CARGO_PKG_VERSION"),
         "scan": {
@@ -124,7 +128,8 @@ pub fn list_json(out: &ScanOutput, min_usage: u64) -> Value {
 }
 
 pub fn visible(c: &Category) -> bool {
-    c.found() > 0 || (c.admin && !c.items.is_empty()) || !c.size_known || !c.protected.is_empty()
+    // Findings to review stay visible even when they weigh nothing (dead links).
+    c.found() > 0 || (c.admin && !c.items.is_empty()) || !c.size_known || !c.protected.is_empty() || (c.group.audit() && !c.items.is_empty())
 }
 
 fn step_json(step: &Step, dry: bool) -> Value {
@@ -135,7 +140,7 @@ fn step_json(step: &Step, dry: bool) -> Value {
         "bytes": step.size,
         "freed_bytes": if step.size_known { json!(step.freed) } else { Value::Null },
         "would_run": dry,
-        "targets": step.targets.iter().map(|t| json!({"path": t.path, "bytes": t.size, "to_trash": t.forced})).collect::<Vec<_>>(),
+        "targets": step.targets.iter().map(|t| json!({"path": t.path, "bytes": t.size, "to_trash": t.forced || t.trash})).collect::<Vec<_>>(),
         "kept_inside": step.keep,
         "skipped": step.skipped,
         "errors": step.errors,
