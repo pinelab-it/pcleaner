@@ -1,0 +1,48 @@
+name: release
+
+# Push a tag like v0.1.0 to build Apple Silicon and Intel binaries and publish a release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchains
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Test
+        run: cargo test --release --locked
+
+      - name: Build
+        run: |
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            cargo build --release --locked --target "$target"
+          done
+
+      - name: Package
+        run: |
+          version="${GITHUB_REF_NAME}"
+          mkdir dist
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            name="pcleaner-${version}-${target}"
+            mkdir "$name"
+            cp "target/${target}/release/pcleaner" LICENSE README.md "$name/"
+            cp -R skill "$name/skill"
+            tar -czf "dist/${name}.tar.gz" "$name"
+          done
+          (cd dist && shasum -a 256 *.tar.gz > checksums.txt && cat checksums.txt)
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

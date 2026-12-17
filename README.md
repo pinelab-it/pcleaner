@@ -32,7 +32,13 @@ pcleaner scans your whole home folder in about 2 seconds (or your whole disk in 
 
 ## Install
 
-Build from source (Rust 1.80+):
+With Homebrew (Apple Silicon and Intel):
+
+```sh
+brew install pinelab-it/tap/pcleaner
+```
+
+Or build from source (Rust 1.86+):
 
 ```sh
 git clone <this repo> && cd pcleaner
