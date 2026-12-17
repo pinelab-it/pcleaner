@@ -1,6 +1,6 @@
 [package]
 name = "pcleaner"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 description = "See and clean everything developer tools, AI models and apps leave behind on your Mac"
 license = "GPL-3.0-or-later"
